@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+*.venv/
+.env
+*.env.*
+
+# Database
+*.db
+*.sqlite3
+
+# Node modules
+node_modules/
+
+# IDE / Runtime
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# FastAPI / Uvicorn
+uvicorn.log
+
+# Oversight DB
+oversight.db
