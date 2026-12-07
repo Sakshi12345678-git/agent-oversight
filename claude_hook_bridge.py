@@ -14,9 +14,24 @@ def main():
             
         event = json.loads(input_data)
         
-        tool_name = event.get("tool_name", "UnknownTool")
-        tool_input = event.get("tool_input", {})
-        session_id = event.get("session_id", "claude-session-default")
+        # Fallback parsing to handle different tool name/input keys across Claude Code versions
+        tool_name = (
+            event.get("tool_name") 
+            or event.get("tool") 
+            or event.get("type") 
+            or "UnknownTool"
+        )
+        tool_input = (
+            event.get("tool_input") 
+            or event.get("arguments") 
+            or event.get("input") 
+            or {}
+        )
+        session_id = (
+            event.get("session_id") 
+            or event.get("sessionId") 
+            or "claude-session-default"
+        )
         
         # Format payload for our unified engine
         payload = {

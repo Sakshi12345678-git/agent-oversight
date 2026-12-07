@@ -1,7 +1,7 @@
 from google import genai
 
 # Replace with your actual Gemini API key from Google AI Studio
-GEMINI_API_KEY = "AQ.Ab8RN6LnitZG0hGyvLedSHkF4q_iSiwtyksvonlEw6KrSOrLOQ"
+GEMINI_API_KEY = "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"
 
 # Initialize the modern Gemini client
 client = genai.Client(api_key=GEMINI_API_KEY)

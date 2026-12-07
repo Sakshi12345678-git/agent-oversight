@@ -182,3 +182,70 @@
     border-right-color: var(--border);
   }
 }
+
+/* --- Added Layout & Text-Wrapping Styles for the Interception Banner --- */
+.intercept-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 20px;
+  background: rgba(40, 20, 10, 0.95);
+  border: 1px solid #f97316;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  width: 100%;
+  box-sizing: border-box;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.banner-content {
+  flex: 1;
+  min-width: 0; /* Crucial: allows flex child text to wrap instead of overflowing */
+}
+
+.banner-command-code {
+  display: block;
+  margin-top: 4px;
+  padding: 4px 8px;
+  background: rgba(60, 20, 10, 0.6);
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  color: #fed7aa;
+
+  @media (min-width: 640px) {
+    display: inline;
+    margin-top: 0;
+    margin-left: 4px;
+  }
+}
+
+.banner-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0; /* Keeps buttons full-sized and prevents squishing */
+}
+
+/* --- Text-Wrapping Styles for the Raw Execution Stream --- */
+.raw-execution-item {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.raw-execution-content {
+  display: block;
+  white-space: pre-wrap;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  width: 100%;
+}

@@ -81,13 +81,13 @@ export default function LiveMonitor() {
               ⚠️ EXECUTION INTERCEPTED — Action Paused ({pendingAction.agent_name} / {pendingAction.tool_name})
             </div>
             <div style={{ color: '#fde68a', fontSize: '13px', marginTop: '4px' }}>
-              Command: <code style={{ backgroundColor: '#78350f', padding: '2px 6px', borderRadius: '4px' }}>{pendingAction.raw_arguments}</code>
+              Command: <code style={{ backgroundColor: '#78350f', padding: '2px 6px', borderRadius: '4px', wordBreak: 'break-all', whiteSpace: 'pre-wrap' }}>{pendingAction.raw_arguments}</code>
             </div>
             <div style={{ color: '#fca5a5', fontSize: '12px', marginTop: '2px' }}>
               Risk: {pendingAction.risk_level} — {pendingAction.risk_reason || 'High-risk pattern detected'}
             </div>
           </div>
-          <div style={{ display: 'flex', gap: '10px' }}>
+          <div style={{ display: 'flex', gap: '10px', flexShrink: '0' }}>
             <button 
               onClick={() => handleDecision(pendingAction.id, 'APPROVED')}
               style={{ backgroundColor: '#059669', color: 'white', border: 'none', padding: '8px 16px', borderRadius: '6px', fontWeight: '600', cursor: 'pointer', fontSize: '13px' }}
@@ -133,7 +133,7 @@ export default function LiveMonitor() {
                 <div key={action.id} style={{ backgroundColor: '#0f172a', border: '1px solid #334155', padding: '12px', borderRadius: '6px', fontSize: '13px', display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
                   <span style={{ color: '#38bdf8' }}>🔹</span>
                   <div>
-                    <div style={{ color: '#e2e8f0' }}>{action.abstracted_intent}</div>
+                    <div style={{ color: '#e2e8f0', wordBreak: 'break-all', whiteSpace: 'pre-wrap' }}>{action.abstracted_intent}</div>
                     <div style={{ fontSize: '11px', color: '#64748b', marginTop: '4px' }}>
                       Session: {action.session_id} • {action.agent_name}
                     </div>
@@ -160,8 +160,8 @@ export default function LiveMonitor() {
                 const isApproved = action.status === 'APPROVED';
                 const isPending = action.status === 'PENDING';
                 return (
-                  <div key={action.id} style={{ backgroundColor: '#0f172a', border: '1px solid #334155', padding: '10px 12px', borderRadius: '6px', fontSize: '13px', fontFamily: 'monospace', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
-                    <span style={{ color: '#cbd5e1', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <div key={action.id} style={{ backgroundColor: '#0f172a', border: '1px solid #334155', padding: '10px 12px', borderRadius: '6px', fontSize: '13px', fontFamily: 'monospace', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
+                    <span style={{ color: '#cbd5e1', minWidth: 0, flex: 1, wordBreak: 'break-all', whiteSpace: 'pre-wrap' }}>
                       [{action.status}] Step {actions.length - index}: {action.raw_arguments}
                     </span>
                     <span style={{
