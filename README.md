@@ -19,3 +19,17 @@ A full-stack monitoring, interception, and human-in-the-loop oversight platform 
   - `simulate_agent.py` & `eval_study.py` — Synthetic agent runs and evaluation workflows.
 - **Operator Dashboard (React + Vite):**
   - Modular UI components under `dashboard/src/components/` (`LiveMonitor.jsx`, `IntentNodeViewer.jsx`, `AuditLogsTable.jsx`, `PolicySettings.jsx`, `RiskAlertBanner.jsx`, `NasaTlxSuite.jsx`, `ResearchAnalytics.jsx`, `LoginPage.jsx`).
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `POST` | `/api/v1/operators/register` | Register a new human operator |
+| `POST` | `/api/v1/operators/login` | Authenticate an operator |
+| `GET` | `/api/v1/operators` | List registered operators |
+| `POST` | `/api/v1/agent/action` | Ingest an intercepted or traced agent action |
+| `GET` | `/api/v1/actions` | Retrieve queued and reviewed agent actions |
+| `PATCH` | `/api/v1/action/{action_id}/decision` | Record an operator approval or rejection |
+| `GET` / `POST` | `/api/v1/policies` | Fetch or update active oversight policies |
+| `POST` | `/api/v1/tlx` | Submit NASA-TLX cognitive workload ratings |
+| `GET` | `/api/v1/analytics` | Retrieve oversight and study evaluation metrics |
